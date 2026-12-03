@@ -122,7 +122,8 @@ CCNP-ENCOR-Preparation/
 │   ├── lab-12-ebgp-ibgp-combined/
 │   ├── lab-13-bgp-community-local-pref/
 │   ├── lab-14-bgp-as-path-prepend/
-│   └── lab-15-bgp-route-aggregation/
+│   ├── lab-15-bgp-route-aggregation/
+│   └── lab-16-etherchannel-lacp/
 ├── notes/
 │   ├── 01-architecture/
 │   ├── 02-virtualization/
