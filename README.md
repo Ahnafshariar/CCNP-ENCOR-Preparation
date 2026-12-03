@@ -54,39 +54,27 @@ This is my **public study record** for the Cisco CCNP ENCOR (350-401 v1.2) exam 
 > 🔁 This topology **evolves as the labs progress** — the section below auto-updates from the latest lab via CI.
 
 <!-- TOPOLOGY:START -->
-**Currently shown: [Lab 15 - BGP Route Aggregation with Null Route and Prefix-List Filtering (5 Routers)](labs/lab-15-bgp-route-aggregation/)**
+**Currently shown: [Lab 16 - EtherChannel with LACP (2 Switches)](labs/lab-16-etherchannel-lacp/)**
+
+![Topology](https://github.com/Ahnafshariar/CCNP-ENCOR-Preparation/blob/main/labs/lab-16-etherchannel-lacp/topology.png?raw=true)
+
+![EVE-NG Topology](topology.png)
 
 ```
-  R1 (AS 10)        R2 (AS 20)        R3 (AS 30)
-  Lo100: .11        Lo100: .12        Lo100: .13
-     |                  |                  |
-  e0/0              e0/0              e0/0
- 10.1.4.1          10.1.4.9         10.1.4.17
-     |                  |                  |
- 10.1.4.2         10.1.4.10        10.1.4.18
-  e0/0              e0/1              e0/2
-      \                 |                /
-       --------- R4 (AS 40) ---------
-               ISP / Aggregator
-            Null route: 11.111.111.0/24
-            Prefix-list: only /24 out
-                     |
-               e0/3 (11.1.1.1)
-                     |
-               e0/0 (11.1.1.2)
-                R5 (AS 50)
-             Upstream ISP
-          Prefix-list: reject /25-/32
-                       reject default
-                       accept /0-/24
+        SW1                              SW2
+   Port-channel 10                  Port-channel 15
+        |                                |
+   e0/0 ================================ e0/0
+   e0/1 ================================ e0/1
+   e0/2 ================================ e0/2
+   e0/3 ================================ e0/3
+        |                                |
+     4 links bundled via LACP         4 links bundled via LACP
+     (active mode)                    (active mode)
+     Trunk (dot1q)                    Trunk (dot1q)
 ```
 
-All loopbacks fall within 11.111.111.0/24:
-- R1: 11.111.111.11/32
-- R2: 11.111.111.12/32
-- R3: 11.111.111.13/32
-
-R4 aggregates these into a single /24 advertisement upstream.
+Both switches bundle 4 Ethernet interfaces into a single logical port-channel using LACP (Link Aggregation Control Protocol).
 
 ---
 
@@ -176,6 +164,7 @@ Each lab folder is self-contained: **objective → topology → addressing → c
 | [Lab 13 - BGP Communities + Local Preference (6 Routers)](labs/lab-13-bgp-community-local-pref/) | — |
 | [Lab 14 - BGP AS-PATH Prepend (4 Routers)](labs/lab-14-bgp-as-path-prepend/) | — |
 | [Lab 15 - BGP Route Aggregation with Null Route and Prefix-List Filtering (5 Routers)](labs/lab-15-bgp-route-aggregation/) | — |
+| [Lab 16 - EtherChannel with LACP (2 Switches)](labs/lab-16-etherchannel-lacp/) | — |
 <!-- LAB-INDEX:END -->
 
 *↑ This table is regenerated automatically by CI whenever a lab is added.*
